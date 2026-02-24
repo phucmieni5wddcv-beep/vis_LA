@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linear Algebra Visualization</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Linear Algebra Visualization</h1>
+            <p class="subtitle">Inspired by 3Blue1Brown's Essence of LA</p>
+        </header>
+
+        <div class="main-content">
+            <!-- 左侧面板: 操作选择和输入控制 -->
+            <aside class="control-panel">
+                <div class="panel-section">
+                    <h2>Operations</h2>
+                    <div class="operation-buttons">
+                        <button class="op-btn active" data-op="single_vector">Single Vector</button>
+                        <button class="op-btn" data-op="vector_addition">Vector Addition</button>
+                        <button class="op-btn" data-op="vector_subtraction">Subtraction</button>
+                        <button class="op-btn" data-op="scalar_multiplication">Scalar Multiplication</button>
+                        <button class="op-btn" data-op="dot_product">Dot Product</button>
+                        <button class="op-btn" data-op="cross_product">Cross Product</button>
+                        <button class="op-btn" data-op="basis_vectors">Basis Vectors</button>
+                        <button class="op-btn" data-op="grid_transformation">Grid Transform</button>
+                        <button class="op-btn" data-op="determinant">Determinant</button>
+                        <button class="op-btn" data-op="common_transforms">Common Transforms</button>
+                    </div>
+                </div>
+
+                <div class="panel-section" id="input-section">
+                    <h2>Input Parameters</h2>
+                    <div id="input-controls"></div>
+                </div>
+
+                <div class="panel-section" id="animation-section" style="display: none;">
+                    <h2>Animation Controls</h2>
+                    <div class="animation-controls">
+                        <button id="play-btn" class="control-btn">
+                            <span class="icon">▶</span> Play
+                        </button>
+                        <button id="pause-btn" class="control-btn">
+                            <span class="icon">⏸</span> Pause
+                        </button>
+                        <button id="replay-btn" class="control-btn">
+                            <span class="icon">↺</span> Replay
+                        </button>
+                        <button id="step-btn" class="control-btn">
+                            <span class="icon">⏭</span> Step
+                        </button>
+                    </div>
+
+                    <div class="slider-container">
+                        <label>Progress: <span id="progress-value">0%</span></label>
+                        <input type="range" id="progress-slider" min="0" max="100" value="0">
+                    </div>
+
+                    <div class="speed-control">
+                        <label>Speed:</label>
+                        <input type="range" id="speed-slider" min="1" max="10" value="5">
+                        <span id="speed-value">5x</span>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <button id="visualize-btn" class="btn btn-primary">Visualize</button>
+                    <button id="reset-btn" class="btn btn-secondary">Reset</button>
+                </div>
+            </aside>
+
+            <!-- 右侧面板: 可视化显示 -->
+            <main class="visualization-area">
+                <div class="plot-container">
+                    <div id="loading" class="loading-indicator" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Generating visualization...</p>
+                    </div>
+                    <img id="plot-image" src="{{ url_for('static', filename='img/placeholder.svg') }}" alt="Visualization">
+                </div>
+
+                <div class="result-panel" id="result-panel" style="display: none;">
+                    <h3>Results</h3>
+                    <div id="result-content"></div>
+                </div>
+
+                <div class="formula-panel" id="formula-panel">
+                    <h3>Formula</h3>
+                    <div id="formula-content">Select an operation to see the formula</div>
+                </div>
+            </main>
+        </div>
+
+        <footer>
+            <p>Interactive Linear Algebra Learning Tool</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
